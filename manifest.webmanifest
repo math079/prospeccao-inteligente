@@ -1,0 +1,11 @@
+{
+  "name": "Prospecção Inteligente by Solution Math",
+  "short_name": "SM Leads AI",
+  "description": "Captação de potenciais clientes, IA de prospecção no WhatsApp e CRM comercial com gestão financeira.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f2a52",
+  "theme_color": "#0f2a52",
+  "orientation": "portrait-primary",
+  "lang": "pt-BR"
+}
