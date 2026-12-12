@@ -270,7 +270,8 @@ nav.tabbar{
 }
 .tabbar button{
   flex:1;background:none;border:0;color:var(--mut);font-size:10.5px;font-weight:700;
-  display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;cursor:pointer;border-radius:10px
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;border-radius:10px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent
 }
 .tabbar button span.ico{font-size:18px;line-height:1}
 .tabbar button.on{color:var(--blue);background:var(--soft)}
@@ -350,10 +351,10 @@ nav.tabbar{
 </div>
 
 <nav class="tabbar" id="tabbar">
-  <button data-v="dash"><span class="ico">▦</span>Início</button>
-  <button data-v="disponiveis"><span class="ico">📥</span>Leads</button>
-  <button data-v="meus"><span class="ico">💼</span>Meus</button>
-  <button data-v="agente"><span class="ico">✦</span>IA Leads</button>
+  <button type="button" data-v="dash" onclick="go('dash')"><span class="ico">▦</span>Início</button>
+  <button type="button" data-v="disponiveis" onclick="go('disponiveis')"><span class="ico">📥</span>Leads</button>
+  <button type="button" data-v="meus" onclick="go('meus')"><span class="ico">💼</span>Meus</button>
+  <button type="button" data-v="agente" onclick="go('agente')"><span class="ico">✦</span>IA Leads</button>
   <button type="button" onclick="toggleSheet(true)"><span class="ico">☰</span>Menu</button>
 </nav>
 
@@ -888,7 +889,7 @@ nav.tabbar{
 
     // Mobile Tabbar
     document.querySelectorAll("#tabbar button[data-v]").forEach(b => {
-      b.classList.toggle("on", b.dataset.v === view);
+      b.classList.toggle("on", b.dataset.v === view || (view === "perfil" && b.dataset.v === "meus"));
     });
 
     // Sheet Menu
